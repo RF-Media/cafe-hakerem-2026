@@ -28,7 +28,9 @@ export function GET() {
     )
     .join("\n\n");
   const packages = jachnunPackages.map((p) => `- ${p.title}: ${formatILS(p.totalAgorot)} (${p.units})`).join("\n");
-  const sufganiyot = flavors.map((f) => `- ${f.name}: ₪${f.price}`).join("\n");
+  const sufganiyot = flavors
+    .map((f) => `- סופגניית ${f.name}: ₪${f.price}. ${f.alt}. Image: ${url(f.image)}`)
+    .join("\n");
   const sufganiyotBundles = BUNDLE_TIERS.flatMap((t) =>
     BUNDLE_SIZES.map((n) => `- ${hanukkahBundles[t].label}, ${n} סופגניות: ₪${bundlePrice(t, n)}`),
   ).join("\n");
