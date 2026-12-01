@@ -166,9 +166,6 @@ export const hanukkah = {
     eyebrow: "מחירון",
     title: "כמה זה עולה",
     singles: "סופגניות בודדות",
-    bundles: "מארזים להזמנה מראש",
-    bundlesNote: `מזמינים מארז בטלפון ${business.phone.display}, ואוספים מהקפה ברחוב הכרמל 20.`,
-    tierNote: "מארז רגיל או פרימיום, של 6, 12 או 20 סופגניות.",
   },
   builder: {
     eyebrow: "הזמנה מראש",

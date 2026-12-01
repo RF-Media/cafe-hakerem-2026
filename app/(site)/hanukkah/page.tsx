@@ -309,10 +309,13 @@ export default function HanukkahPage() {
         </div>
       </Section>
 
-      {/* Every price in one place: singles by price, bundles as a table. */}
+      {/* Singles by price, beside one large cutout donut rather than a bundle table —
+          the bundle box (table + "מארז רגיל או פרימיום") was dropped at the café's
+          request; bundle prices and phone-ordering still live in the FAQ (GEO
+          redundancy, §11 Rule 5), so nothing the page asserted elsewhere went stale. */}
       <Section tone="cream" id="prices">
         <SectionHeading eyebrow={prices.eyebrow} title={prices.title} />
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="lg:col-span-7">
             <h3 className="type-sub text-xl md:text-2xl">{prices.singles}</h3>
             <ul className="mt-4 divide-y divide-stroke border-y border-stroke">
@@ -329,50 +332,22 @@ export default function HanukkahPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-card bg-espresso-deep p-6 text-cream shadow-lg md:p-8">
-              <h3 className="type-sub text-xl md:text-2xl">{prices.bundles}</h3>
-              <p className="mt-1 text-sm text-cream/80">{prices.tierNote}</p>
-              <table className="mt-5 w-full text-start tabular-nums">
-                <thead>
-                  <tr className="border-b border-cream/20 text-sm text-cream/80">
-                    <th scope="col" className="py-2 text-start font-normal">
-                      <span className="sr-only">סוג המארז</span>
-                    </th>
-                    {BUNDLE_SIZES.map((n) => (
-                      <th key={n} scope="col" className="py-2 text-start font-normal">
-                        {n} יח׳
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {BUNDLE_TIERS.map((t) => (
-                    <tr key={t} className="border-b border-cream/10 last:border-0">
-                      <th scope="row" className="py-3 text-start font-medium">
-                        {hanukkahBundles[t].label}
-                      </th>
-                      {BUNDLE_SIZES.map((n) => (
-                        <td key={n} className="type-sub py-3 text-lg text-brass">
-                          ₪{bundlePrice(t, n)}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              {hanukkahBuilderEnabled ? (
-                <Button as="a" href="#order" variant="onDark" size="md" className="mt-6" icon={<IconArrow />}>
-                  {hero.ctaOrder}
-                </Button>
-              ) : (
-                <>
-                  <p className="mt-5 text-sm text-cream/90">{prices.bundlesNote}</p>
-                  <Button as="a" href={telHref} variant="onDark" size="md" className="mt-4" icon={<IconPhone />} iconPosition="start">
-                    {business.phone.display}
-                  </Button>
-                </>
-              )}
-            </div>
+            <Reveal className="relative mx-auto aspect-square w-full max-w-sm">
+              <span
+                aria-hidden
+                className="absolute inset-0 -z-10 rounded-full bg-[radial-gradient(ellipse_70%_70%_at_50%_50%,hsl(var(--brass-ink)/0.16),transparent_72%)]"
+              />
+              <div className="donut-settle h-full [mask-image:radial-gradient(closest-side,#000_82%,transparent)]">
+                <CafeImage
+                  variant="pastry"
+                  src="/images/sufganiyah-raspberry-cutout_hanukkah.jpg"
+                  alt="סופגניית פטל עם ציפוי שוקולד לבן, פירורי פטל מיובש וקרם בראש"
+                  ratio="aspect-square"
+                  className="!rounded-none"
+                  sizes="(min-width: 1024px) 24rem, 70vw"
+                />
+              </div>
+            </Reveal>
           </div>
         </div>
       </Section>
