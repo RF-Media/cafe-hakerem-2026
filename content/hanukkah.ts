@@ -63,6 +63,9 @@ export const flavors: Flavor[] = [
   { id: "peanut-butter", name: "חמאת בוטנים", price: SPECIAL, image: img("peanut-butter"), alt: "סופגניית חמאת בוטנים עם קרם לבן ופירורי בוטנים מקורמלים" },
 ];
 
+/** The story card's element id, and the URL fragment the schema's Product and Offer point to. */
+export const flavorAnchor = (id: string) => `flavor-${id}`;
+
 const specials = flavors.filter((f) => f.price === SPECIAL);
 
 /** The price list: two rows, the classic and the rest, the second naming every flavour. */

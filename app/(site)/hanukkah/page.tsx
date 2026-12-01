@@ -26,6 +26,7 @@ import {
   BUNDLE_SIZES,
   BUNDLE_TIERS,
   bundlePrice,
+  flavorAnchor,
   flavors,
   hanukkah,
   hanukkahBuilderEnabled,
@@ -45,12 +46,13 @@ const bundleAnchor = hanukkahBuilderEnabled ? "#order" : "#prices";
 
 /**
  * One graph, built from the same content the page renders: the page itself,
- * and a catalogue of Products, each carrying its own Offer. The Offer goes
- * inside the Product, not the other way round: Google validates every Product
- * on its own, and one reached through `Offer.itemOffered` has no `offers` and
- * is rejected as an invalid Product snippet (Search Console, 2026-11-24).
- * Every price is visible: singles on the story cards and in the price list,
- * bundles in the price list.
+ * the 15 flavours as an ItemList (the story cards, in card order), and the
+ * bundles as a catalogue. Every Product carries its own Offer, never the other
+ * way round: Google validates every Product on its own, and one reached through
+ * `Offer.itemOffered` has no `offers` and is rejected as an invalid Product
+ * snippet (Search Console, 2026-11-24). Every price is visible: singles on the
+ * story cards and in the price list, bundles in the price list. Flavour images
+ * are the static files under /images, not /_next/image URLs.
  */
 function pageSchema() {
   const brand = { "@type": "Brand", name: business.name.he };
@@ -62,13 +64,19 @@ function pageSchema() {
     url: `${abs("/hanukkah")}${anchor}`,
     seller: cafe,
   });
-  const singles = flavors.map((f) => ({
-    "@type": "Product",
-    name: `סופגניית ${f.name}`,
-    description: f.alt,
-    image: abs(f.image),
-    brand,
-    offers: offer(f.price, "InStock", "#flavors"),
+  const singles = flavors.map((f, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: {
+      "@type": "Product",
+      "@id": `${abs("/hanukkah")}#product-${f.id}`,
+      name: `סופגניית ${f.name}`,
+      description: f.alt,
+      image: abs(f.image),
+      url: `${abs("/hanukkah")}#${flavorAnchor(f.id)}`,
+      brand,
+      offers: offer(f.price, "InStock", `#${flavorAnchor(f.id)}`),
+    },
   }));
   const bundles = BUNDLE_TIERS.flatMap((tier) =>
     BUNDLE_SIZES.map((size) => ({
@@ -97,10 +105,18 @@ function pageSchema() {
         image: [...heroDonuts, ...atmosphere].map((p) => abs(p.src)),
       },
       {
+        "@type": "ItemList",
+        "@id": `${abs("/hanukkah")}#flavors`,
+        name: `${flavors.length} טעמי הסופגניות של ${business.name.he}`,
+        itemListOrder: "https://schema.org/ItemListOrderAscending",
+        numberOfItems: flavors.length,
+        itemListElement: singles,
+      },
+      {
         "@type": "OfferCatalog",
         "@id": `${abs("/hanukkah")}#catalog`,
-        name: "סופגניות חנוכה של קפה הכרם",
-        itemListElement: [...singles, ...bundles],
+        name: `מארזי סופגניות של ${business.name.he}`,
+        itemListElement: bundles,
       },
     ],
   };

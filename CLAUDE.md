@@ -2760,3 +2760,13 @@ aggregateRating should be specified"). The `OfferCatalog` listed `Offer`s whose 
 entry is now a `Product` with an `offers` Offer (price, ILS, availability, a URL to the visible price,
 the café as seller) and a short description. Same prices, same catalogue. When adding priced items
 anywhere: Product → offers, never Offer → itemOffered → Product.
+
+**2026-12-01 — /hanukkah flavours as an `ItemList`; bundles keep the catalogue.**
+The 15 flavours are now an `ItemList` (`#flavors`) of `ListItem`s, each with `position` and a
+`Product` (name, description from the photo's alt, image, `Offer` in ILS), built from `flavors`,
+the same array the story cards map over, in card order. The `OfferCatalog` now holds only the six
+bundles, so no flavour is described twice. Each card's `<li>` carries `id="flavor-<id>"`
+(`flavorAnchor()`), which every Product's and Offer's `url` points to. Images in the schema are
+the static `/images/…_hanukkah.jpg` files, never `/_next/image` URLs, so an AI engine or search
+engine gets a stable, direct image link. All 15 cards were already in the server HTML; the
+carousel rendering is unchanged.

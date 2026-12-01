@@ -20,7 +20,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CafeImage } from "@/components/ui/CafeImage";
 import { IconArrow } from "@/components/ui/icons";
-import { flavors, hanukkah } from "@/content/hanukkah";
+import { flavorAnchor, flavors, hanukkah } from "@/content/hanukkah";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 const STORY_MS = 2800;
@@ -196,6 +196,7 @@ export function SufganiyahStories() {
             return (
               <li
                 key={f.id}
+                id={flavorAnchor(f.id)}
                 ref={(el) => {
                   cards.current[i] = el;
                 }}
