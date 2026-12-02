@@ -20,6 +20,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CafeImage } from "@/components/ui/CafeImage";
 import { IconArrow } from "@/components/ui/icons";
+import { business } from "@/content/business";
 import { flavorAnchor, flavors, hanukkah } from "@/content/hanukkah";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
@@ -241,7 +242,7 @@ export function SufganiyahStories() {
                     <div className="mt-3 flex items-center gap-2" aria-hidden>
                       <span className="grid h-9 w-9 place-items-center rounded-full bg-[conic-gradient(from_200deg,hsl(var(--brass)),hsl(var(--jachnun-soft)),hsl(var(--brass)))] p-[2px]">
                         <span className="grid h-full w-full place-items-center overflow-hidden rounded-full bg-cream p-1">
-                          <Image src="/images/logo_dark.png" alt="" width={28} height={28} className="h-auto w-full" />
+                          <Image src="/images/logo_dark.png" alt={business.name.he} width={28} height={28} className="h-auto w-full" />
                         </span>
                       </span>
                       <span dir="ltr" className="text-sm font-medium">

@@ -11,7 +11,7 @@
 import type { CookieStreamConfig } from "@/components/cookiestream/config";
 
 export const cookieConsent: CookieStreamConfig = {
-  version: 1,
+  version: 2,
   position: "bottom-center",
   dir: "rtl",
   privacyHref: "/privacy",
@@ -37,7 +37,8 @@ export const cookieConsent: CookieStreamConfig = {
     },
     analytics: {
       label: "סטטיסטיקה",
-      description: "Google Analytics: אילו עמודים נצפים, כדי להבין מה מעניין את המבקרים.",
+      description:
+        "Google Analytics ו-Microsoft Clarity: אילו עמודים נצפים וכיצד גולשים משתמשים באתר, כדי להבין מה מעניין את המבקרים.",
     },
     marketing: {
       enabled: false,

@@ -58,6 +58,11 @@ export default function PrivacyPage() {
             <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-olive underline underline-offset-4 hover:text-espresso">
               מדיניות הפרטיות של Google
             </a>
+            . בנוסף, באותו אישור, האתר טוען את Microsoft Clarity, המראה לנו כיצד גולשים נעים ולוחצים
+            באתר כדי שנוכל לשפר אותו, ושומר עוגיות משלו בדפדפן. על המידע הזה חלה{" "}
+            <a href="https://privacy.microsoft.com/he-il/privacystatement" target="_blank" rel="noopener noreferrer" className="text-olive underline underline-offset-4 hover:text-espresso">
+              מדיניות הפרטיות של Microsoft
+            </a>
             .
           </p>
           <p className="text-espresso-soft leading-relaxed">
@@ -65,7 +70,8 @@ export default function PrivacyPage() {
           </p>
           <p className="text-espresso-soft leading-relaxed">
             אפשר לשנות את הבחירה בכל רגע דרך &quot;{cookieSettingsLabel}&quot; בתחתית העמוד או בכפתור כאן. אם
-            תבטלו את האישור, האתר ימחק את עוגיות Google Analytics מהדפדפן ויטען את העמוד מחדש.
+            תבטלו את האישור, האתר ימחק את עוגיות Google Analytics ו-Microsoft Clarity מהדפדפן ויטען את העמוד
+            מחדש.
           </p>
           <CookieSettingsButton className="inline-flex min-h-[44px] cursor-pointer items-center rounded-pill border border-stroke bg-cream px-5 text-sm font-medium text-espresso transition-colors duration-fast hover:border-espresso">
             {cookieSettingsLabel}

@@ -242,15 +242,15 @@ export default function HanukkahPage() {
             <div className="flex min-w-0 flex-1 flex-col gap-5 p-5 md:flex-row md:items-center md:gap-8 md:p-7">
               <div aria-hidden className="flex shrink-0 items-center gap-2 md:gap-3">
                 <span className="flex">
-                  {deal.donuts.map((src, i) => (
-                    <span key={src} className={`block h-14 w-14 md:h-20 md:w-20 [mask-image:radial-gradient(closest-side,#000_80%,transparent)] ${i ? "-ms-4 md:-ms-6" : ""}`}>
-                      <CafeImage variant="pastry" src={src} alt="" ratio="aspect-square" className="!rounded-none" sizes="80px" />
+                  {deal.donuts.map((d, i) => (
+                    <span key={d.src} className={`block h-14 w-14 md:h-20 md:w-20 [mask-image:radial-gradient(closest-side,#000_80%,transparent)] ${i ? "-ms-4 md:-ms-6" : ""}`}>
+                      <CafeImage variant="pastry" src={d.src} alt={d.alt} ratio="aspect-square" className="!rounded-none" sizes="80px" />
                     </span>
                   ))}
                 </span>
                 <span className="type-title text-2xl text-brass-ink md:text-3xl">+</span>
                 <span className="block h-14 w-14 overflow-hidden rounded-full ring-2 ring-cream ring-offset-2 ring-offset-stroke md:h-20 md:w-20">
-                  <CafeImage variant="cup" src={deal.image} alt="" ratio="aspect-square" className="!rounded-full" sizes="80px" />
+                  <CafeImage variant="cup" src={deal.image} alt={deal.imageAlt} ratio="aspect-square" className="!rounded-full" sizes="80px" />
                 </span>
               </div>
               <div className="min-w-0">
@@ -361,7 +361,7 @@ export default function HanukkahPage() {
                 <CafeImage
                   variant="interior"
                   src={l.image}
-                  alt=""
+                  alt={l.imageAlt}
                   ratio={i === 0 ? "aspect-[16/9] md:aspect-[3/4]" : "aspect-[3/4]"}
                   className="zoom-frame !rounded-none"
                   sizes="(min-width: 768px) 20vw, 50vw"

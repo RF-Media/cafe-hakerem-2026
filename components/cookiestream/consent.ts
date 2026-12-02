@@ -11,7 +11,7 @@ const OPEN_EVENT = 'cs:cookie-settings';
 const CONSENT_ID = /^[A-Za-z0-9-]{8,64}$/;
 
 // Add a tool's cookies here when adding the tool, or withdrawal leaves them behind.
-const ANALYTICS_COOKIES = /^(_ga|_gid|_gat)/;
+const ANALYTICS_COOKIES = /^(_ga|_gid|_gat|_clck|_clsk)/;
 const MARKETING_COOKIES = /^(_gcl|_fbp|_fbc)/;
 
 export type ConsentState = 'pending' | 'granted' | 'denied';

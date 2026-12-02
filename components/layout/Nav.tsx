@@ -45,7 +45,7 @@ const navItems: NavItem[] = [
 
 // Panel content, derived once from the same /content exports the pages
 // themselves render — never duplicated copy.
-const menuRows = menuCategories.map((c) => ({ href: `/menu#${c.id}`, label: c.title.he, image: c.image }));
+const menuRows = menuCategories.map((c) => ({ href: `/menu#${c.id}`, label: c.title.he, image: c.image, imageAlt: c.imageAlt }));
 const cateringRows = catering.options.map((o) => ({
   href: `/catering#${o.id}`,
   label: o.title.he,
@@ -64,7 +64,7 @@ function MenuPanel() {
             >
               {row.image ? (
                 <span className="zoom-frame relative block h-10 w-10 shrink-0 rounded-input bg-cream-2">
-                  <Image src={row.image} alt="" fill sizes="40px" quality={60} className="object-cover" />
+                  <Image src={row.image} alt={row.imageAlt ?? ""} fill sizes="40px" quality={60} className="object-cover" />
                 </span>
               ) : null}
               {row.label}
@@ -244,7 +244,10 @@ export function Nav() {
         >
           {/* Both lockups are always present and cross-fade: cream while the
               bar is over the hero photograph, espresso once it has a light
-              ground. The cream one is decorative, so only one alt is read. */}
+              ground. The link's own aria-label is the one accessible name
+              read out; both images still carry a real alt (never "") so a
+              crawler that reads raw HTML, not the accessibility tree, never
+              sees a logo with no alt text. */}
           <Link
             href="/"
             aria-label={`${business.name.he} - דף הבית`}
@@ -252,7 +255,7 @@ export function Nav() {
           >
             <Image
               src="/images/logo_dark.png"
-              alt=""
+              alt={business.name.he}
               width={1200}
               height={532}
               loading="eager"
@@ -261,7 +264,7 @@ export function Nav() {
             />
             <Image
               src="/images/logo_cream.png"
-              alt=""
+              alt={business.name.he}
               width={1251}
               height={574}
               loading="eager"

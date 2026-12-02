@@ -86,7 +86,7 @@ export function HomeHero() {
         >
           <Image
             src="/images/logo_cream.png"
-            alt=""
+            alt={business.name.he}
             width={1251}
             height={574}
             sizes="130px"

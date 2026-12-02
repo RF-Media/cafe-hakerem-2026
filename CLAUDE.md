@@ -694,7 +694,20 @@ change ships.
 - Below-fold images: lazy by default, `quality={75}`.
 - Every image has Hebrew `alt` text describing the content
   ("כריך גבינה צהובה במגש כסוף לארוחת בוקר"). Decorative-only
-  images: `alt=""`.
+  images: `alt=""` — and only truly decorative ones: an `aria-hidden`
+  ancestor, or a duplicate of a logo/photo already named elsewhere on
+  the same element (e.g. the Nav's cross-fading lockup, both still
+  given a real `alt` anyway so a raw-HTML crawler never meets an
+  unlabelled image). A content photo — a dish, a tray, a room — is
+  never `alt=""` just because a caption sits next to it. Put the alt
+  string in the `/content` file the image's other fields already live
+  in (`imageAlt`, `photoAlt`, or per-item `alt`), not inline at the
+  call site, so it survives a copy edit.
+- `npm run check:alt` (an ESLint pass with only `jsx-a11y/alt-text`
+  enabled, config in `.eslintrc.alt-check.json`) runs in `preflight`
+  and fails the build if any `<img>`/`<Image>` is missing `alt`
+  entirely. It cannot judge whether an *empty* `alt=""` was the right
+  call — that's a human review, done the same way this section asks.
 - Aspect ratios:
   - Hero: `aspect-[16/9]` desktop, `aspect-[4/5]` mobile
   - Cards: `aspect-square`, `aspect-[4/3]` or `aspect-video`,
@@ -2770,3 +2783,51 @@ bundles, so no flavour is described twice. Each card's `<li>` carries `id="flavo
 the static `/images/…_hanukkah.jpg` files, never `/_next/image` URLs, so an AI engine or search
 engine gets a stable, direct image link. All 15 cards were already in the server HTML; the
 carousel rendering is unchanged.
+
+**2026-12-01 — Site-wide sweep: content images with `alt=""` get real alt text; `check:alt` added as
+a preflight gate.**
+Bing's URL Inspection flagged "Alt attribute for images is missing" on `/hanukkah` (10 instances)
+and, once checked, on every other indexed URL, because they all share the same Nav. The pattern
+behind every instance was the same: a real content photo (a dish, a tray, the café's own logo) had
+been given `alt=""` instead of a description — `alt=""` is correct for decoration, not for content
+a crawler reading raw HTML has no other way to learn about. Fixed, each now sourced from the
+relevant `/content` file: the two donut photos and the latte cup on `/hanukkah`'s afternoon-deal
+ticket (`content/hanukkah.ts`'s `deal.donuts[].alt` / `deal.imageAlt`, new fields), its five
+"עוד מקפה הכרם" link tiles (`links.items[].imageAlt`), the jachnun pre-order's two item thumbnails
+(`content/jachnun.ts`'s `items.jachnun/burekas.imageAlt`, new fields), the catering tray picker in
+`<CateringInquiryForm>` (reusing `/catering`'s own `"${title} - מגש אירוח של קפה הכרם"` phrasing),
+the Nav's `/menu` dropdown thumbnails (now passing `menuCategories`' existing `imageAlt`, which
+`/menu` itself already used — the dropdown just hadn't been wired to it), and the home hero's and
+Nav's café-logo lockups (both `alt={business.name.he}`, same as `<Footer>` already did). The Nav
+logo was the one present on every single page, which is why the issue read as site-wide rather
+than confined to `/hanukkah`. The other two instances that multiplied across a single page the same
+way: `SufganiyahStories`'s small CoffeeStream-logo avatar in each story card's header (×15, one per
+flavour, `/hanukkah` only) and `HanukkahCampaign`'s matching icon inside its home-page card — both
+already had a real alt sitting a few lines away on the identical image (`business.name.he`,
+`c.imageAlt`) and just hadn't been given it at this call site. Rendering every indexable page's HTML
+(`next build` + `next start`, `curl | grep 'alt=""'`) confirmed zero empty-alt images site-wide after
+the fix.
+
+The only `alt=""` left anywhere, by design: `<CafeImage>`'s no-`src` placeholder branch (`aria-hidden`,
+no photo exists yet to describe), and the gated-off `<HanukkahBundleBuilder>`'s 20-slot box fill — a
+genuine decoration (the same handful of photos repeat to animate "the box filling up," a live region
+announces the count in words, and the component isn't currently rendered at all,
+`hanukkahBuilderEnabled = false`).
+
+Fixing this surfaced a second bug: adding `.eslintrc.json` made `next build` run full
+`next/core-web-vitals` linting for the first time (it had silently skipped lint entirely with no
+config present before), which failed the build on unrelated pre-existing issues. `next.config.js` now
+sets `eslint: { ignoreDuringBuilds: true }` to restore the prior build behavior; `check:alt` and `tsc`
+are `preflight`'s own gates regardless.
+
+`npm run check:alt` — `eslint` with only `jsx-a11y/alt-text` enabled, via the standalone
+`.eslintrc.alt-check.json` rather than the project's main (nonexistent until now) ESLint config —
+now runs in `preflight`, between `check:geo` and `next build`. A separate, minimal config was
+necessary because `next lint` has no project config yet and `next/core-web-vitals` surfaces several
+pre-existing, unrelated failures (`react/no-unescaped-entities` on straight apostrophes in inline
+JSX Hebrew, two `exhaustive-deps` warnings) that are out of scope for this pass and would otherwise
+block every future deploy on unrelated debt. `.eslintrc.json` (`next/core-web-vitals`) was added
+alongside it so `npm run lint` stops prompting Next's interactive "no ESLint config found" setup,
+but is not itself wired into `preflight`. This rule only catches a *missing* `alt` attribute
+outright — it cannot judge whether an existing `alt=""` was the right call, which stays a human
+decision per §8.

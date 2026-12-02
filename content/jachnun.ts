@@ -227,6 +227,7 @@ export const jachnun = {
         detail: "עם ביצה קשה, רסק וסחוג",
         unit: "ליחידה",
         image: "/images/jachnun-plate_jachnun.jpg",
+        imageAlt: "ג'חנון מגולגל על צלחת לבנה ליד רסק עגבניות וזעתר",
       },
       burekas: {
         name: burekasServing.name,
@@ -234,6 +235,7 @@ export const jachnun = {
         detail: burekasServing.description,
         unit: "למנה",
         image: "/images/burekas-golden_shared.jpg",
+        imageAlt: "בורקסים תורכיים מוזהבים בתבנית, ישר מהתנור של קפה הכרם",
       },
       increase: (name: string) => `להוסיף ${name}`,
       decrease: (name: string) => `להוריד ${name}`,

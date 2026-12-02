@@ -82,7 +82,7 @@ export function HanukkahCard() {
           <div className="relative h-[82%] w-[82%] transition-transform duration-base ease-out-soft group-hover:-translate-y-1 group-hover:-rotate-3">
             <Image
               src={c.image}
-              alt=""
+              alt={c.imageAlt}
               fill
               sizes="(min-width: 1280px) 132px, (min-width: 640px) 118px, 92px"
               quality={80}

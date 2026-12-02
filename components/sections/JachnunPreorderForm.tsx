@@ -772,7 +772,7 @@ function ItemsStep({
               <CafeImage
                 variant={id === "jachnun" ? "jachnun" : "pastry"}
                 src={item.image}
-                alt=""
+                alt={item.imageAlt}
                 ratio="aspect-square"
                 sizes="80px"
                 className="w-12 shrink-0 self-start !rounded-input min-[400px]:w-16 sm:w-20"

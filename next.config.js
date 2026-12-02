@@ -7,6 +7,13 @@ const PDF_FILES = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // `.eslintrc.json` exists for `npm run lint` and the standalone `check:alt`
+  // gate; `next build` running full `next/core-web-vitals` against it would
+  // surface pre-existing, unrelated lint debt (react/no-unescaped-entities,
+  // exhaustive-deps) as hard build failures, which is a different decision
+  // than adding the config was. Build-time correctness is covered by
+  // `preflight`'s own checks (check:todos, check:geo, check:alt, tsc).
+  eslint: { ignoreDuringBuilds: true },
   experimental: {
     optimizePackageImports: ["framer-motion"],
     // Confirmation PDFs: Chromium can't be bundled, and its binary, the

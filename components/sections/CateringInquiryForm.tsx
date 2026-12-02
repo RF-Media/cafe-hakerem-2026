@@ -794,7 +794,7 @@ function EventStep({
                 <CafeImage
                   variant="tray"
                   src={o.photo}
-                  alt=""
+                  alt={`${o.title.he} - מגש אירוח של קפה הכרם`}
                   ratio="aspect-square sm:aspect-video"
                   sizes="(max-width: 640px) 56px, 240px"
                   className="w-12 shrink-0 !rounded-input min-[400px]:w-14 sm:w-full sm:!rounded-b-none sm:!rounded-t-[calc(var(--radius-card)-2px)]"
