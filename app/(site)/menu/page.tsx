@@ -15,6 +15,7 @@ import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Stagger, StaggerItem } from "@/components/motion/Stagger";
 import { MenuCategoryRail } from "@/components/sections/MenuCategoryRail";
 import { PageHero } from "@/components/sections/PageHero";
+import { WinterSpecial } from "@/components/sections/WinterSpecial";
 import { FAQSchema } from "@/components/seo/FAQSchema";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -24,6 +25,7 @@ import { menuFAQs } from "@/content/faqs";
 import { business, clubJoinUrl } from "@/content/business";
 import { club } from "@/content/club";
 import { jachnun } from "@/content/jachnun";
+import { winterSpecial } from "@/content/holidays";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata("menu");
@@ -65,10 +67,14 @@ const hoursLines = business.hours
   .filter((h) => h.day === 0 || h.day === 5 || h.day === 6)
   .map((h) => ({ days: h.day === 0 ? "א׳-ה׳" : h.label.he, time: `${h.open}-${h.close}` }));
 
-const facts = [
-  { term: "להזמנה", desc: "איסוף עצמי · ישיבה במקום · משלוח בוולט" },
-  { term: "סימון בתפריט", desc: "טבעוני, צמחוני, ללא גלוטן וחריף" },
-];
+/** Under the hero's lede: how to order, and the dietary marks the list below uses. */
+const orderWays = ["איסוף עצמי", "ישיבה במקום", "משלוח בוולט"];
+const dietaryMarks = ["טבעוני", "צמחוני", "ללא גלוטן", "חריף"];
+
+/** The Winter Edition dish, for the hero's pointer down to its band. */
+const winterDish = menuCategories
+  .find((c) => c.id === winterSpecial.categoryId)
+  ?.items.find((i) => i.name === winterSpecial.itemName);
 
 /** A terracotta beat between the sandwiches and the salads, where someone is
  *  already reading about food rather than at the foot of the page. */
@@ -137,26 +143,62 @@ export default function MenuPage() {
         image="/images/burekas-golden_shared.jpg"
         imageAlt="בורקסים תורכיים מוזהבים בתבנית, ישר מהתנור של קפה הכרם"
       >
-        <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-3">
+        {/* The new dish first, then one strip of facts under a hairline. */}
+        {winterSpecial.enabled && winterDish ? (
+          <a
+            href={`#${winterSpecial.anchor}`}
+            className="group inline-flex max-w-full items-center gap-3 rounded-full border border-brass/40 py-1.5 pe-1.5 ps-4 transition-colors duration-fast hover:border-brass hover:bg-cream/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-espresso-deep"
+          >
+            <span className="type-index whitespace-nowrap text-xs text-brass">{winterSpecial.eyebrow}</span>
+            <span className="truncate type-sub text-base text-cream">{winterDish.name}</span>
+            <span className="tabular-nums text-cream/90">{winterDish.price}</span>
+            <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-cream text-espresso transition-transform duration-fast ease-out-soft group-hover:translate-y-0.5">
+              <IconArrow className="h-4 w-4 -rotate-90" />
+            </span>
+          </a>
+        ) : null}
+
+        <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-cream/15 pt-5 xl:grid-cols-3 xl:gap-x-0 xl:[&>div+div]:border-s xl:[&>div+div]:border-cream/15 xl:[&>div+div]:ps-6 xl:[&>div]:pe-6">
           <div>
-            <dt className="type-index text-brass">שעות</dt>
-            <dd className="mt-1 space-y-0.5 text-sm text-cream/90">
+            <dt className="type-index text-xs text-brass">שעות</dt>
+            <dd className="mt-2 space-y-1 text-sm text-cream/90">
               {hoursLines.map((line) => (
-                <span key={line.days} className="flex justify-between gap-3 sm:justify-start">
+                <span key={line.days} className="flex justify-between gap-3">
                   <span>{line.days}</span>
                   <bdi dir="ltr" className="tabular-nums">{line.time}</bdi>
                 </span>
               ))}
             </dd>
           </div>
-          {facts.map((fact) => (
-            <div key={fact.term}>
-              <dt className="type-index text-brass">{fact.term}</dt>
-              <dd className="mt-1 text-sm text-cream/90">{fact.desc}</dd>
-            </div>
-          ))}
+          <div>
+            <dt className="type-index text-xs text-brass">להזמנה</dt>
+            <dd className="mt-2">
+              <ul className="space-y-1 text-sm text-cream/90">
+                {orderWays.map((way) => (
+                  <li key={way}>{way}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+          {/* Desktop only: every badge in the list already says its own name, so on a
+              phone this legend just pushed the menu further down. */}
+          <div className="hidden lg:col-span-2 lg:block xl:col-span-1">
+            <dt className="type-index text-xs text-brass">סימון בתפריט</dt>
+            <dd className="mt-2">
+              <ul className="flex flex-wrap gap-1.5">
+                {dietaryMarks.map((mark) => (
+                  <li key={mark} className="rounded-pill border border-cream/30 px-2.5 py-1 text-xs leading-none text-cream/90">
+                    {mark}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
         </dl>
       </PageHero>
+
+      {/* Winter Edition: the seasonal soup, first thing under the hero. */}
+      {winterSpecial.enabled && <WinterSpecial />}
 
       <MenuCategoryRail items={menuCategories.map((c) => ({ id: c.id, label: c.title.he }))} />
 
@@ -190,12 +232,7 @@ export default function MenuPage() {
 
               <div className="lg:col-span-8">
                 <Reveal>
-                  <header className="mb-6 flex items-baseline gap-5">
-                    <span
-                      aria-hidden
-                      data-n={String(ci + 1).padStart(2, "0")}
-                      className="type-statement text-4xl tabular-nums text-brass-ink/40 before:content-[attr(data-n)] md:text-6xl"
-                    />
+                  <header className="mb-6">
                     <div>
                       <h2 className="type-statement text-3xl text-espresso md:text-5xl">{c.title.he}</h2>
                       {c.blurb ? <p className="mt-3 max-w-prose-he text-base text-espresso-soft md:text-lg">{c.blurb}</p> : null}

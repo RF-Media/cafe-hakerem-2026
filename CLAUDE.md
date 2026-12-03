@@ -603,6 +603,7 @@ preference — do not assume.
 | Coupon drop | `.coupon-drop` (/offers hero) | once on load, `transform` only, so the page's biggest numbers paint at full opacity |
 | Slide to call | `<SlideToCall>` (/catering call band) | knob `transform`, fill `clip-path`; a tap runs the same fill, reduced motion dials at once |
 | Story autoplay | `<SufganiyahStories>` (/hanukkah) | `scrollBy` on its own track; the timer is a `transform` fill that pauses on hover, keyboard focus, touch, off screen and with its own pause button; no fill and no autoplay under reduced motion |
+| Soup steam, rain | `.steam`, `.rain-drop` (/menu Winter Edition band) | `transform` + `opacity` loops on SVG paths; removed by both kill switches, which leave the steam drawn and still |
 
 ### Forbidden
 
@@ -2831,3 +2832,27 @@ alongside it so `npm run lint` stops prompting Next's interactive "no ESLint con
 but is not itself wired into `preflight`. This rule only catches a *missing* `alt` attribute
 outright — it cannot judge whether an existing `alt=""` was the right call, which stays a human
 decision per §8.
+
+**2026-12-02 — Winter Edition: sweet potato soup on the menu, featured in a band under the /menu hero.**
+`מרק בטטה` (בטטה, בצל ירוק, שמן זית וקרוטונים, ₪35, café-supplied) is the first item in
+`specials` with the `new` badge, so /menu, the Menu schema and llms.txt pick it up with no other
+change. `<WinterSpecial>` puts it on /menu directly under the hero, ahead of the category rail, behind
+`winterSpecial.enabled` in `content/holidays.ts`. The home page is untouched, at the café's request. It reads the name and price from `content/menu.ts`
+and renders nothing if the item is renamed. Porcelain ground, because the dish is food and brings its
+own colour (§4), and because a dark band straight after the dark hero would blur into it. The soup's
+orange lives only inside the illustration, as a photo's colour would; it is not a token and must not
+become a UI fill. No photo of the soup exists, so the bowl is authored SVG drawn top-down, with a static
+price seal (not a turning badge: see 2026-11-06). Swap in a photo when the café has one. No dietary
+badge: the croutons' ingredients weren't confirmed. On phones and tablets the title and description sit
+beside a smaller bowl (one grid, areas re-mapped at `lg`), so the band is ~620px tall on a 390px phone
+rather than ~890px. At the client's request the `01`-`10` numerals beside each /menu category title are
+gone, as are the band's ingredient numbers.
+
+**2026-12-03 — /menu hero: a pointer to the Winter Edition, and one facts strip.**
+Only the block /menu passes into `<PageHero>` changed; the shared hero is untouched. Under the lede, a
+"חדש בתפריט · מרק בטטה ₪35 ↓" pill jumps to `#winter` (name and price read from `content/menu.ts`,
+hidden with `winterSpecial.enabled`). Below it, one hairline-topped strip: hours as three rows, the
+ordering options as a list (the old "·"-joined string broke mid-list), and the dietary marks as chips.
+Three columns with dividers from `xl`; at `lg` the chips take their own row; on phones the chips are
+left out, since every badge in the list below already prints its own name.
+
