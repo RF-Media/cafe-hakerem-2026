@@ -11,9 +11,6 @@ import { Section, container } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { Stagger, StaggerItem } from "@/components/motion/Stagger";
-import { FAQSchema } from "@/components/seo/FAQSchema";
-import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
-import { JsonLd } from "@/components/seo/JsonLd";
 import { FactualParagraph } from "@/components/sections/FactualParagraph";
 import { CateringPlanner, InquiryFlip, TrayPick } from "@/components/sections/CateringPlanner";
 import { PageHero } from "@/components/sections/PageHero";
@@ -22,12 +19,12 @@ import { catering } from "@/content/catering";
 import { cateringFAQs } from "@/content/faqs";
 import { business } from "@/content/business";
 import { pageMetadata } from "@/lib/seo";
+import { PageGraph } from "@/components/seo/PageGraph";
 
 export const metadata = pageMetadata("catering");
 
-function serviceSchema() {
+function serviceNode() {
   return {
-    "@context": "https://schema.org",
     "@type": "Service",
     serviceType: "Catering",
     name: "מגשי אירוח - קפה הכרם",
@@ -51,8 +48,7 @@ function serviceSchema() {
 export default function CateringPage() {
   return (
     <>
-      <BreadcrumbSchema trail={[{ name: "מגשי אירוח", href: "/catering" }]} />
-      <JsonLd data={serviceSchema()} />
+      <PageGraph page="catering" trail={[{ name: "מגשי אירוח", href: "/catering" }]} faqs={cateringFAQs} nodes={[serviceNode()]} />
 
       <PageHero
         tone="sage"
@@ -210,7 +206,6 @@ export default function CateringPage() {
 
       <Section>
         <FAQBlock items={cateringFAQs} heading="שאלות על מגשי האירוח" />
-        <FAQSchema items={cateringFAQs} />
         <FactualParagraph focus="קפה הכרם מספק מגשי אירוח לאירועים פרטיים ועסקיים באזור גני תקווה, באיסוף מהמקום או במשלוח." />
         <div className="mt-10 text-center text-sm text-espresso-soft">
           <Link href="/menu" className="text-olive hover:text-espresso">לתפריט</Link>{" · "}

@@ -17,29 +17,15 @@ import { Parallax } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Stagger, StaggerItem } from "@/components/motion/Stagger";
-import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
-import { FAQSchema } from "@/components/seo/FAQSchema";
-import { JsonLd } from "@/components/seo/JsonLd";
 import { FactualParagraph } from "@/components/sections/FactualParagraph";
 import { PageHero } from "@/components/sections/PageHero";
 import { about } from "@/content/about";
 import { business } from "@/content/business";
 import { aboutFAQs } from "@/content/faqs";
 import { pageMetadata } from "@/lib/seo";
+import { PageGraph } from "@/components/seo/PageGraph";
 
 export const metadata = pageMetadata("about");
-
-function aboutSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "AboutPage",
-    name: "הסיפור של קפה הכרם",
-    url: `${business.siteUrl}/about`,
-    inLanguage: "he",
-    about: { "@id": `${business.siteUrl}/#cafe` },
-    isPartOf: { "@id": `${business.siteUrl}/#website` },
-  };
-}
 
 /** One colour per chapter: terracotta for where it began, the dark of coffee
  *  for the craft, sage for the place. The story reads as moving between rooms. */
@@ -52,8 +38,7 @@ const chapterTones = [
 export default function AboutPage() {
   return (
     <>
-      <BreadcrumbSchema trail={[{ name: "הסיפור שלנו", href: "/about" }]} />
-      <JsonLd data={aboutSchema()} />
+      <PageGraph page="about" type="AboutPage" trail={[{ name: "הסיפור שלנו", href: "/about" }]} faqs={aboutFAQs} />
 
       <PageHero
         tone="pine"
@@ -248,7 +233,6 @@ export default function AboutPage() {
 
       <Section tone="cream">
         <FAQBlock items={aboutFAQs} heading="שאלות על קפה הכרם" />
-        <FAQSchema items={aboutFAQs} />
         <FactualParagraph focus="קפה הכרם התחיל מעגלת ג'חנון ובורקס של סוף שבוע, ופועל היום כבית קפה שכונתי שמגיש קפה שנטחן במקום, מאפים, כריכים וג'חנון של שבת להזמנה." />
       </Section>
     </>

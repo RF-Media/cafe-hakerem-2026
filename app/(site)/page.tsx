@@ -14,8 +14,6 @@ import { Parallax } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Ticker } from "@/components/motion/Ticker";
-import { FAQSchema } from "@/components/seo/FAQSchema";
-import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { AlwaysRollingSection } from "@/components/sections/AlwaysRollingSection";
 import { CateringEditorialSplit } from "@/components/sections/CateringEditorialSplit";
 import { ClubBand } from "@/components/sections/ClubBand";
@@ -28,6 +26,7 @@ import { WhyVisitSection } from "@/components/sections/WhyVisitSection";
 import { business } from "@/content/business";
 import { catering } from "@/content/catering";
 import { homeFAQs } from "@/content/faqs";
+import { PageGraph } from "@/components/seo/PageGraph";
 import { hanukkahCampaign, homeHolidays } from "@/content/holidays";
 import { HanukkahCard, HanukkahSection } from "@/components/sections/HanukkahCampaign";
 import {
@@ -48,7 +47,7 @@ export const metadata = pageMetadata("home");
 export default function HomePage() {
   return (
     <>
-      <BreadcrumbSchema trail={[]} />
+      <PageGraph page="home" faqs={homeFAQs} />
 
       {/* Colour runs the page: espresso, brass, porcelain, pine, terracotta,
           sage, amber, espresso, porcelain, pine. Each topic has one ground, so
@@ -182,7 +181,6 @@ export default function HomePage() {
 
       <Section tone="cream-2">
         <FAQBlock items={homeFAQs} heading="שאלות נפוצות על קפה הכרם" />
-        <FAQSchema items={homeFAQs} />
         <FactualParagraph focus={homeFactualFocus} />
       </Section>
 

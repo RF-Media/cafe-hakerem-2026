@@ -19,15 +19,14 @@ import { Stagger, StaggerItem } from "@/components/motion/Stagger";
 import { CoffeeStreamMark } from "@/components/club/CoffeeStreamMark";
 import { PunchCalculator } from "@/components/club/PunchCalculator";
 import { ClubScene } from "@/components/club/StampScene";
-import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
-import { FAQSchema } from "@/components/seo/FAQSchema";
-import { JsonLd } from "@/components/seo/JsonLd";
 import { FactualParagraph } from "@/components/sections/FactualParagraph";
 import { business, clubJoinUrl } from "@/content/business";
 import { club } from "@/content/club";
 import { clubFAQs } from "@/content/faqs";
 import { pages } from "@/content/seo";
 import { pageMetadata } from "@/lib/seo";
+import { PageGraph } from "@/components/seo/PageGraph";
+import { CLUB_ID } from "@/lib/schema";
 
 export const metadata = pageMetadata("club");
 
@@ -37,24 +36,10 @@ const ICONS = {
   stamp: IconStamp,
 };
 
-function clubSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: pages.club.title,
-    description: pages.club.description,
-    url: `${business.siteUrl}/coffee-club`,
-    inLanguage: "he",
-    about: { "@id": `${business.siteUrl}/#club` },
-    isPartOf: { "@id": `${business.siteUrl}/#website` },
-  };
-}
-
 export default function ClubPage() {
   return (
     <>
-      <BreadcrumbSchema trail={[{ name: "מועדון הלקוחות", href: "/coffee-club" }]} />
-      <JsonLd data={clubSchema()} />
+      <PageGraph page="club" about={CLUB_ID} trail={[{ name: "מועדון הלקוחות", href: "/coffee-club" }]} faqs={clubFAQs} />
 
       {/* The ramp's first screen: CoffeeStream's amber panel, the illustration
           from its sign-in screen, and the two buttons that are the whole point
@@ -240,7 +225,6 @@ export default function ClubPage() {
 
       <Section tone="cream-2">
         <FAQBlock items={clubFAQs} heading="שאלות על המועדון" />
-        <FAQSchema items={clubFAQs} />
         <FactualParagraph focus="מועדון הלקוחות של קפה הכרם הוא כרטיסיית ניקובים דיגיטלית בחינם שפועלת על CoffeeStream: ניקוב ראשון במתנה בהצטרפות, קפה חינם בניקוב העשירי, וקפה חינם ו-20% על התפריט ליום ההולדת." />
         <div className="mt-10 text-center text-sm text-espresso-soft">
           <Link href="/menu" className="text-olive hover:text-espresso">לתפריט</Link>{" · "}

@@ -20,9 +20,6 @@ import { CoffeeStreamMark } from "@/components/club/CoffeeStreamMark";
 import { HappyHourCoupon, OfferTicket } from "@/components/sections/OfferCard";
 import { OfferComparison } from "@/components/sections/OfferComparison";
 import { PercentTagArt } from "@/components/sections/OfferScenes";
-import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
-import { FAQSchema } from "@/components/seo/FAQSchema";
-import { JsonLd } from "@/components/seo/JsonLd";
 import { FactualParagraph } from "@/components/sections/FactualParagraph";
 import { business, clubJoinUrl } from "@/content/business";
 import { club } from "@/content/club";
@@ -30,12 +27,12 @@ import { offers } from "@/content/offers";
 import { offersFAQs } from "@/content/faqs";
 import { pages } from "@/content/seo";
 import { pageMetadata } from "@/lib/seo";
+import { PageGraph } from "@/components/seo/PageGraph";
 
 export const metadata = pageMetadata("offers");
 
-function offersSchema() {
+function offersNode() {
   return {
-    "@context": "https://schema.org",
     "@type": "OfferCatalog",
     name: pages.offers.title,
     url: `${business.siteUrl}/offers`,
@@ -56,8 +53,7 @@ const STEP_ICONS = { phone: IconPhoneCard, clock: IconClock, qr: IconQr };
 export default function OffersPage() {
   return (
     <>
-      <BreadcrumbSchema trail={[{ name: "מבצעים", href: "/offers" }]} />
-      <JsonLd data={offersSchema()} />
+      <PageGraph page="offers" trail={[{ name: "מבצעים", href: "/offers" }]} faqs={offersFAQs} nodes={[offersNode()]} />
 
       {/* Hero: the headline offer is the hero. On phones the coupon follows the
           <h1> directly, so the first screen holds the deal, not a promise of one. */}
@@ -188,7 +184,6 @@ export default function OffersPage() {
 
       <Section tone="cream">
         <FAQBlock items={offersFAQs} heading="שאלות על המבצעים" id="offers-faq-heading" />
-        <FAQSchema items={offersFAQs} />
         <FactualParagraph focus="קפה הכרם מפעיל Happy Hour לחברי מועדון הלקוחות בין השעות 14:00 ל-19:00, עם 50% הנחה על קפה שני, 10% הנחה על התפריט וכוס יין ב-30 ש״ח, ועוד הטבות שמתחלפות." />
         <div className="mt-10 text-center text-sm text-espresso-soft">
           <Link href="/coffee-club" className="text-olive hover:text-espresso">מועדון הלקוחות</Link>{" · "}

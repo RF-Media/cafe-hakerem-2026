@@ -12,28 +12,15 @@ import { HoursList } from "@/components/sections/HoursList";
 import { MapFacade } from "@/components/sections/MapFacade";
 import { OpenStatusBadge } from "@/components/sections/OpenStatusBadge";
 import { PageHero } from "@/components/sections/PageHero";
-import { FAQSchema } from "@/components/seo/FAQSchema";
-import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
-import { JsonLd } from "@/components/seo/JsonLd";
 import { FactualParagraph } from "@/components/sections/FactualParagraph";
 import { business } from "@/content/business";
 import { contactFAQs } from "@/content/faqs";
 import { homeVisit } from "@/content/home";
 import { pageMetadata } from "@/lib/seo";
 import { ev } from "@/lib/analytics";
+import { PageGraph } from "@/components/seo/PageGraph";
 
 export const metadata = pageMetadata("contact");
-
-function contactSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    url: `${business.siteUrl}/contact`,
-    inLanguage: "he",
-    about: { "@id": `${business.siteUrl}/#cafe` },
-    isPartOf: { "@id": `${business.siteUrl}/#website` },
-  };
-}
 
 const cardTitle = "flex items-center gap-2 type-index text-brass-ink";
 
@@ -42,8 +29,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <BreadcrumbSchema trail={[{ name: "צור קשר", href: "/contact" }]} />
-      <JsonLd data={contactSchema()} />
+      <PageGraph page="contact" type="ContactPage" trail={[{ name: "צור קשר", href: "/contact" }]} faqs={contactFAQs} />
 
       <PageHero
         tone="pine"
@@ -150,7 +136,6 @@ export default function ContactPage() {
 
       <Section tone="cream-2">
         <FAQBlock items={contactFAQs} heading="שאלות על ההגעה והיצירת קשר" />
-        <FAQSchema items={contactFAQs} />
         <FactualParagraph focus="ניתן ליצור קשר עם קפה הכרם בטלפון, בוואטסאפ, או בהגעה ישירה לרחוב הכרמל 20 בגני תקווה." />
         <div className="mt-10 text-center text-sm text-espresso-soft">
           <Link href="/menu" className="text-olive hover:text-espresso">לתפריט</Link>{" · "}

@@ -12,9 +12,6 @@ import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Stagger, StaggerItem } from "@/components/motion/Stagger";
-import { FAQSchema } from "@/components/seo/FAQSchema";
-import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
-import { JsonLd } from "@/components/seo/JsonLd";
 import { FactualParagraph } from "@/components/sections/FactualParagraph";
 import { JachnunCountdown } from "@/components/sections/JachnunCountdown";
 import { JachnunPreorderForm } from "@/components/sections/JachnunPreorderForm";
@@ -24,12 +21,12 @@ import { jachnunFAQs } from "@/content/faqs";
 import { business } from "@/content/business";
 import { homeJachnun } from "@/content/home";
 import { pageMetadata } from "@/lib/seo";
+import { PageGraph } from "@/components/seo/PageGraph";
 
 export const metadata = pageMetadata("jachnun");
 
-function productSchema() {
+function productNode() {
   return {
-    "@context": "https://schema.org",
     "@type": "Product",
     name: "ג'חנון של שבת - קפה הכרם",
     image: `${business.siteUrl}${jachnun.hero.image}`,
@@ -52,8 +49,7 @@ function productSchema() {
 export default function JachnunPage() {
   return (
     <>
-      <BreadcrumbSchema trail={[{ name: "ג'חנון", href: "/jachnun" }]} />
-      <JsonLd data={productSchema()} />
+      <PageGraph page="jachnun" trail={[{ name: "ג'חנון", href: "/jachnun" }]} faqs={jachnunFAQs} nodes={[productNode()]} />
 
       <PageHero
         tone="jachnun"
@@ -159,7 +155,6 @@ export default function JachnunPage() {
 
       <Section>
         <FAQBlock items={jachnunFAQs} heading="שאלות על הג'חנון" />
-        <FAQSchema items={jachnunFAQs} />
         <FactualParagraph focus="קפה הכרם אופה ג'חנון תימני להזמנה מראש ומציע איסוף בשבת בבוקר. ניתן להזמין דרך האתר עד יום שישי בשעה 16:00." />
         <div className="mt-10 text-center text-sm text-espresso-soft">
           רוצים לראות עוד? <Link href="/menu" className="text-olive hover:text-espresso">לתפריט המלא</Link>{" · "}

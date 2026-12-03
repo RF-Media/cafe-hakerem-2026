@@ -3,14 +3,13 @@ export const revalidate = 86400;
 
 import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { FAQBlock } from "@/components/ui/FAQBlock";
-import { FAQSchema } from "@/components/seo/FAQSchema";
 import { Reveal } from "@/components/motion/Reveal";
 import { a11yStatement as s } from "@/content/accessibility";
 import { business } from "@/content/business";
 import { accessibilityFAQs } from "@/content/faqs";
 import { pageMetadata } from "@/lib/seo";
+import { PageGraph } from "@/components/seo/PageGraph";
 
 export const metadata = pageMetadata("accessibility");
 
@@ -20,7 +19,7 @@ const body = "text-espresso-soft leading-relaxed";
 export default function AccessibilityPage() {
   return (
     <>
-      <BreadcrumbSchema trail={[{ name: s.title, href: "/accessibility" }]} />
+      <PageGraph page="accessibility" trail={[{ name: s.title, href: "/accessibility" }]} faqs={accessibilityFAQs} />
       <Breadcrumb items={[{ name: s.title }]} />
       <article className="mx-auto max-w-3xl px-6 md:px-10 lg:px-16 pt-12 md:pt-20 pb-20 space-y-8">
         <h1 className="type-display text-4xl md:text-6xl text-espresso">{s.title}</h1>
@@ -76,7 +75,6 @@ export default function AccessibilityPage() {
 
         <div className="pt-6">
           <FAQBlock items={accessibilityFAQs} heading="שאלות על הנגישות" />
-          <FAQSchema items={accessibilityFAQs} />
         </div>
       </article>
     </>

@@ -16,9 +16,6 @@ import { Stagger, StaggerItem } from "@/components/motion/Stagger";
 import { MenuCategoryRail } from "@/components/sections/MenuCategoryRail";
 import { PageHero } from "@/components/sections/PageHero";
 import { WinterSpecial } from "@/components/sections/WinterSpecial";
-import { FAQSchema } from "@/components/seo/FAQSchema";
-import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
-import { JsonLd } from "@/components/seo/JsonLd";
 import { FactualParagraph } from "@/components/sections/FactualParagraph";
 import { menuCategories, menuIntro } from "@/content/menu";
 import { menuFAQs } from "@/content/faqs";
@@ -27,6 +24,7 @@ import { club } from "@/content/club";
 import { jachnun } from "@/content/jachnun";
 import { winterSpecial } from "@/content/holidays";
 import { pageMetadata } from "@/lib/seo";
+import { PageGraph } from "@/components/seo/PageGraph";
 
 export const metadata = pageMetadata("menu");
 
@@ -37,9 +35,8 @@ function schemaPrice(display: string): number {
   return Number(display.replace(/[^\d.]/g, ""));
 }
 
-function menuSchema() {
+function menuNode() {
   return {
-    "@context": "https://schema.org",
     "@type": "Menu",
     "@id": `${business.siteUrl}/menu#menu`,
     name: "התפריט של קפה הכרם",
@@ -131,8 +128,7 @@ function ClubInterlude() {
 export default function MenuPage() {
   return (
     <>
-      <BreadcrumbSchema trail={[{ name: "התפריט", href: "/menu" }]} />
-      <JsonLd data={menuSchema()} />
+      <PageGraph page="menu" trail={[{ name: "התפריט", href: "/menu" }]} faqs={menuFAQs} nodes={[menuNode()]} />
 
       <PageHero
         tone="espresso"
@@ -271,7 +267,6 @@ export default function MenuPage() {
 
       <Section tone="cream-2">
         <FAQBlock items={menuFAQs} heading="שאלות על התפריט" />
-        <FAQSchema items={menuFAQs} />
         <FactualParagraph focus="התפריט של קפה הכרם כולל בורקס תורכי בעבודת יד, כריכים ופוקאצ'ות, סלטים, מאפים, עוגות, קפה קר, מיצים סחוטים ומוצרי קפה לבית, וכן מגשי אירוח וג'חנון של שבת להזמנה." />
         <div className="mt-12 text-center text-sm text-espresso-soft">
           רוצים להזמין מראש? <Link href="/jachnun" className="text-olive hover:text-espresso">ג'חנון של שבת</Link>{" · "}

@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Noto_Sans_Hebrew } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
-import { JsonLd } from "@/components/seo/JsonLd";
 import { AccessibilityWidget } from "@/components/layout/AccessibilityWidget";
 import { CookieStream } from "@/components/cookiestream/CookieStream";
 import { Measurement } from "@/components/analytics/Measurement";
@@ -63,96 +62,6 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-function globalSchema() {
-  const opens = business.hours
-    .filter((h) => h.open && h.close && !h.open.startsWith("[TODO") && !h.close.startsWith("[TODO"))
-    .map((h) => ({
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][h.day],
-      opens: h.open,
-      closes: h.close,
-    }));
-
-  const url = business.siteUrl;
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": `${url}/#website`,
-        url,
-        name: business.name.he,
-        alternateName: business.name.en,
-        inLanguage: "he",
-        publisher: { "@id": `${url}/#cafe` },
-      },
-      {
-        "@type": "CafeOrCoffeeShop",
-        "@id": `${url}/#cafe`,
-        name: business.name.he,
-        alternateName: business.name.en,
-        description: business.tagline.he,
-        url,
-        telephone: business.phone.tel,
-        email: business.email.public,
-        logo: `${url}/icons/icon-512.png`,
-        image: [
-          `${url}/images/storefront_shared.jpg`,
-          `${url}/images/barista_shared.jpg`,
-          `${url}/images/yard_shared.jpg`,
-        ],
-        priceRange: business.priceRange,
-        servesCuisine: business.servesCuisine,
-        currenciesAccepted: "ILS",
-        hasMenu: `${url}/menu`,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: business.address.street.he,
-          addressLocality: business.address.city.he,
-          postalCode: business.address.postalCode,
-          addressCountry: business.address.country.en,
-        },
-        containedInPlace: { "@type": "Place", name: business.address.neighborhood.he },
-        areaServed: { "@type": "Place", name: `${business.address.city.he} והסביבה` },
-        amenityFeature: [
-          { "@type": "LocationFeatureSpecification", name: "ישיבה בחוץ", value: true },
-        ],
-        geo:
-          business.geo.latitude && business.geo.longitude
-            ? {
-                "@type": "GeoCoordinates",
-                latitude: business.geo.latitude,
-                longitude: business.geo.longitude,
-              }
-            : undefined,
-        hasMap: `${url}/map`,
-        openingHoursSpecification: opens.length ? opens : undefined,
-        // Only the profile confirmed against the café's CoffeeStream shop. Map
-        // links are not identity claims, and Facebook is still unverified.
-        sameAs: [business.socials.instagram],
-        hasMemberProgram: {
-          "@type": "MemberProgram",
-          "@id": `${url}/#club`,
-          name: "מועדון הלקוחות של קפה הכרם",
-          url: `${url}/coffee-club`,
-          description: `כרטיסיית ניקובים דיגיטלית בחינם: ניקוב ראשון במתנה, ו${business.coffeestream.reward.he} בניקוב העשירי.`,
-          // Required by Google's loyalty-program markup. One tier: every member
-          // collects punches, which is a points benefit.
-          hasTiers: [
-            {
-              "@type": "MemberProgramTier",
-              "@id": `${url}/#club-member`,
-              name: "חבר מועדון",
-              hasTierBenefit: "https://schema.org/TierBenefitLoyaltyPoints",
-              url: `${url}/coffee-club`,
-            },
-          ],
-        },
-      },
-    ],
-  };
-}
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
@@ -186,7 +95,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <style>{`[data-motion],[data-rv],[data-rv-item],[data-rv-word],[data-rv-inner],[data-stamp]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
         </noscript>
         <a href="#main" className="skip-link">דלגו לתוכן</a>
-        <JsonLd data={globalSchema()} />
         <AccessibilityWidget />
         {/* The only place tracking loads, and only after consent. Never paste a tag into a layout. */}
         <CookieStream config={cookieConsent} />

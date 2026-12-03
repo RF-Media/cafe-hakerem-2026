@@ -7,9 +7,6 @@ import { WeekHours } from "@/components/map/WeekHours";
 import { SplitText } from "@/components/motion/SplitText";
 import { FactualParagraph } from "@/components/sections/FactualParagraph";
 import { OpenStatusBadge } from "@/components/sections/OpenStatusBadge";
-import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
-import { FAQSchema } from "@/components/seo/FAQSchema";
-import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Button } from "@/components/ui/Button";
 import { FAQBlock } from "@/components/ui/FAQBlock";
@@ -19,27 +16,16 @@ import { business } from "@/content/business";
 import { mapFAQs } from "@/content/faqs";
 import { mapPage } from "@/content/map";
 import { pageMetadata } from "@/lib/seo";
+import { PageGraph } from "@/components/seo/PageGraph";
 
 export const metadata = pageMetadata("map");
-
-function mapSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    url: `${business.siteUrl}/map`,
-    inLanguage: "he",
-    about: { "@id": `${business.siteUrl}/#cafe` },
-    isPartOf: { "@id": `${business.siteUrl}/#website` },
-  };
-}
 
 const rowLabel = "type-index text-brass";
 
 export default function MapPage() {
   return (
     <>
-      <BreadcrumbSchema trail={[{ name: mapPage.crumb, href: "/map" }]} />
-      <JsonLd data={mapSchema()} />
+      <PageGraph page="map" trail={[{ name: mapPage.crumb, href: "/map" }]} faqs={mapFAQs} />
 
       {/* On a phone this stacks address, map, details, so the DOM keeps that
           order and the grid moves the map into its own column on desktop. The
@@ -128,7 +114,6 @@ export default function MapPage() {
 
       <Section tone="cream">
         <FAQBlock items={mapFAQs} heading={mapPage.faqHeading} />
-        <FAQSchema items={mapFAQs} />
         <FactualParagraph focus={mapPage.factual} />
         <div className="mt-10 text-center text-sm text-espresso-soft">
           <Link href="/menu" className="text-olive hover:text-espresso">לתפריט</Link>{" · "}

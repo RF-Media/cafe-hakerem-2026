@@ -175,8 +175,8 @@ async function checkSeoCopy() {
   // @ts-ignore: tsx resolves the extension at runtime
   const { pages: seo } = await import("../content/seo.ts");
   for (const [key, page] of Object.entries(seo) as [string, { title: string; description: string }][]) {
-    if (page.title.length > 70) {
-      issues.push({ file: "content/seo.ts", line: 0, severity: "warn", message: `[${key}] title ${page.title.length}ch (target <70)` });
+    if (page.title.length < 30 || page.title.length > 60) {
+      issues.push({ file: "content/seo.ts", line: 0, severity: "warn", message: `[${key}] title ${page.title.length}ch (target 30-60; check:seo fails the build on this)` });
     }
     if (page.description.length < 140 || page.description.length > 160) {
       issues.push({ file: "content/seo.ts", line: 0, severity: "warn", message: `[${key}] description ${page.description.length}ch (target 140-160)` });

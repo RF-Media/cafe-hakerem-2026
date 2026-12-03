@@ -3,22 +3,21 @@ export const revalidate = 86400;
 
 import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { FAQBlock } from "@/components/ui/FAQBlock";
-import { FAQSchema } from "@/components/seo/FAQSchema";
 import { Reveal } from "@/components/motion/Reveal";
 import { CookieSettingsButton } from "@/components/cookiestream/CookieSettingsButton";
 import { business } from "@/content/business";
 import { cookieSettingsLabel } from "@/content/cookies";
 import { privacyFAQs } from "@/content/faqs";
 import { pageMetadata } from "@/lib/seo";
+import { PageGraph } from "@/components/seo/PageGraph";
 
 export const metadata = pageMetadata("privacy", { robots: { index: false, follow: true } });
 
 export default function PrivacyPage() {
   return (
     <>
-      <BreadcrumbSchema trail={[{ name: "פרטיות", href: "/privacy" }]} />
+      <PageGraph page="privacy" trail={[{ name: "פרטיות", href: "/privacy" }]} faqs={privacyFAQs} />
       <Breadcrumb items={[{ name: "פרטיות" }]} />
       {/* Deliberately the quietest page on the site: a reveal per section
           and nothing else. Choreographing a privacy policy would be a tell
@@ -101,7 +100,6 @@ export default function PrivacyPage() {
 
         <div className="pt-6">
           <FAQBlock items={privacyFAQs} heading="שאלות על הפרטיות" />
-          <FAQSchema items={privacyFAQs} />
         </div>
       </article>
     </>

@@ -12,9 +12,7 @@ import { IconArrow, IconClock, IconPhone, IconStamp } from "@/components/ui/icon
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
 import { Stagger, StaggerItem } from "@/components/motion/Stagger";
-import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
-import { FAQSchema } from "@/components/seo/FAQSchema";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { PageGraph } from "@/components/seo/PageGraph";
 import { FactualParagraph } from "@/components/sections/FactualParagraph";
 import { HanukkahBundleBuilder } from "@/components/sections/HanukkahBundleBuilder";
 import { SufganiyahStories } from "@/components/sections/SufganiyahStories";
@@ -54,7 +52,13 @@ const bundleAnchor = hanukkahBuilderEnabled ? "#order" : "#prices";
  * story cards and in the price list, bundles in the price list. Flavour images
  * are the static files under /images, not /_next/image URLs.
  */
-function pageSchema() {
+/** The Hanukkah page states its own freshness and carries the collection's photos. */
+const hanukkahPageExtra = {
+  dateModified: updated.iso,
+  image: [...heroDonuts, ...atmosphere].map((p) => abs(p.src)),
+};
+
+function hanukkahNodes() {
   const brand = { "@type": "Brand", name: business.name.he };
   const offer = (price: number, availability: string, anchor: string) => ({
     "@type": "Offer",
@@ -88,38 +92,22 @@ function pageSchema() {
       offers: offer(bundlePrice(tier, size), "PreOrder", bundleAnchor),
     })),
   );
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": `${abs("/hanukkah")}#webpage`,
-        url: abs("/hanukkah"),
-        name: pages.hanukkah.title,
-        description: pages.hanukkah.description,
-        inLanguage: "he-IL",
-        dateModified: updated.iso,
-        isPartOf: { "@id": `${business.siteUrl}/#website` },
-        about: cafe,
-        primaryImageOfPage: { "@type": "ImageObject", url: abs(pages.hanukkah.image), caption: pages.hanukkah.imageAlt },
-        image: [...heroDonuts, ...atmosphere].map((p) => abs(p.src)),
-      },
-      {
-        "@type": "ItemList",
-        "@id": `${abs("/hanukkah")}#flavors`,
-        name: `${flavors.length} טעמי הסופגניות של ${business.name.he}`,
-        itemListOrder: "https://schema.org/ItemListOrderAscending",
-        numberOfItems: flavors.length,
-        itemListElement: singles,
-      },
-      {
-        "@type": "OfferCatalog",
-        "@id": `${abs("/hanukkah")}#catalog`,
-        name: `מארזי סופגניות של ${business.name.he}`,
-        itemListElement: bundles,
-      },
-    ],
-  };
+  return [
+    {
+      "@type": "ItemList",
+      "@id": `${abs("/hanukkah")}#flavors`,
+      name: `${flavors.length} טעמי הסופגניות של ${business.name.he}`,
+      itemListOrder: "https://schema.org/ItemListOrderAscending",
+      numberOfItems: flavors.length,
+      itemListElement: singles,
+    },
+    {
+      "@type": "OfferCatalog",
+      "@id": `${abs("/hanukkah")}#catalog`,
+      name: `מארזי סופגניות של ${business.name.he}`,
+      itemListElement: bundles,
+    },
+  ];
 }
 
 /** Masonry crops: the same 2:3 photos, cut to different shapes so the columns stagger. */
@@ -131,8 +119,13 @@ export default function HanukkahPage() {
 
   return (
     <>
-      <BreadcrumbSchema trail={[{ name: "סופגניות חנוכה", href: "/hanukkah" }]} />
-      <JsonLd data={pageSchema()} />
+      <PageGraph
+        page="hanukkah"
+        pageExtra={hanukkahPageExtra}
+        trail={[{ name: "סופגניות חנוכה", href: "/hanukkah" }]}
+        faqs={hanukkahFAQs}
+        nodes={hanukkahNodes()}
+      />
 
       {/* Hero, in the print rollup's language: cream ground with soft beige blobs, the
           collection name set big, gold rules around the subtitle, the club pill, then the
@@ -382,7 +375,6 @@ export default function HanukkahPage() {
 
       <Section tone="cream" spacing="md">
         <FAQBlock items={hanukkahFAQs} id="hanukkah-faq-heading" />
-        <FAQSchema items={hanukkahFAQs} />
         <FactualParagraph focus={hanukkah.factual} />
         <p className="mx-auto mt-3 max-w-3xl text-xs text-espresso-soft">
           עודכן לאחרונה: <time dateTime={updated.iso}>{updated.he}</time>
