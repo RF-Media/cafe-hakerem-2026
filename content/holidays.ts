@@ -14,6 +14,30 @@ export const homeHolidays = {
 };
 
 /**
+ * Winter Edition: the seasonal soup, featured in a band right under the /menu
+ * hero. `enabled` is the one switch. Name, description and price are read from
+ * the item in content/menu.ts (`categoryId` + `itemName`), so /menu and the
+ * band can't quote different numbers; a rename there hides the band.
+ */
+export const winterSpecial = {
+  enabled: true,
+  anchor: "winter",
+  categoryId: "specials",
+  itemName: "מרק בטטה",
+  edition: "Winter Edition",
+  eyebrow: "חדש בתפריט",
+  sealLabel: "מהדורת חורף",
+  lede: "חדש בקפה הכרם לימים הקרים: מרק בטטה קטיפתי, עם בצל ירוק, שמן זית וקרוטונים פריכים מעל.",
+  ingredients: ["בטטה", "בצל ירוק", "שמן זית", "קרוטונים"],
+  ingredientsLabel: "מה בקערה",
+  priceLabel: "לקערה",
+  cta: "לתפריט המיוחדים",
+  ctaHref: "/menu#specials",
+  ghost: "WINTER",
+  artLabel: "איור של קערת מרק בטטה כתום עם בצל ירוק, שמן זית וקרוטונים, ואדים עולים ממנה",
+};
+
+/**
  * Temporary Hanukkah campaign. `enabled` is the one switch: true shows the
  * card beside "מה בא לכם היום?" (below the hero on phones) and adds the
  * Hanukkah section above the `homeHolidays` band; false removes the card and the section.

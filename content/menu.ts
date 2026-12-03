@@ -142,6 +142,14 @@ export const menuCategories: MenuCategory[] = [
     title: { he: "מיוחדים" },
     blurb: "מנות שמצטרפות לתפריט מדי פעם, לפי מה שטרי באותו שבוע.",
     items: [
+      // Winter Edition: featured on the home page by `winterSpecial` in
+      // content/holidays.ts, which reads this name and price.
+      {
+        name: "מרק בטטה",
+        description: "בטטה, בצל ירוק, שמן זית וקרוטונים",
+        price: "₪35",
+        badges: ["new"],
+      },
       {
         name: "מוזלי הבית",
         description: "יוגורט 4%, ענבים ואוכמניות וגרנולת ביתית. הפירות במוזלי עשויים להשתנות לפי העונה - ניתן לבקש דבש או סילאן בהערות",
